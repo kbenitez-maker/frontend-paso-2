@@ -1,0 +1,61 @@
+Funciones principales
+Durante la pasantía me concentré en el backend de un producto de solicitudes digitales (apertura de cuentas para personas jurídicas), en un entorno de arquitectura limpia y entrega por historias de usuario.
+
+Desarrollo de funcionalidades de negocio
+Implementé y ajusté capacidades del API: consulta de tipos de cambio integrada con un servicio interno corporativo, encuesta de satisfacción tras el envío de la solicitud, reglas de perfilamiento ligadas a la carga y confirmación de documentos, visibilidad de catálogos según contexto del usuario, y flujo de documentos (listado condicional, URLs de subida y descarga, plantillas y validaciones de archivos).
+
+Dominio documental y reglas de negocio
+Trabajé en la lógica que define qué documentos se exigen según país, tipo de entidad y respuestas del formulario, incluyendo categorías (legales, financieros, regulatorios, bancarios y fiscales), estados de revisión y reglas de edición de la solicitud. También participé en el análisis de matrices de requisitos (hojas de cálculo y listas de verificación) y en herramientas para comparar fuentes y detectar inconsistencias.
+
+Calidad y pruebas
+Escribí y mantuve pruebas unitarias y de integración contra base de datos real en contenedores, pruebas de extremo a extremo del API y corrección de hallazgos de revisión de código y de análisis estático (complejidad, cobertura, buenas prácticas en aserciones).
+
+Ambiente de desarrollo local
+Configuré un entorno híbrido local (base de datos en contenedor, API y portal del cliente en máquina del desarrollador), scripts de inicialización y respaldo de datos de prueba, y mecanismos de sesión para desarrollo sin depender del entorno de autenticación de producción.
+
+Documentación y consumo del API
+Redacté y actualicé guías para equipos que consumen el API (comportamiento de errores, estados, reglas de documentos) y colecciones para probar endpoints en ambientes de desarrollo.
+
+Tecnologías más utilizadas y cómo las utilicé
+Tecnología	Uso en la práctica
+C# y .NET
+Capa de aplicación con consultas y comandos (patrón mediador), controladores REST versionados, DTOs y filtros de excepciones.
+Arquitectura en capas
+Separación dominio / aplicación / infraestructura / API; dependencias hacia abstracciones y paquetes compartidos del ecosistema.
+PostgreSQL
+Persistencia del flujo de solicitudes, respuestas de formulario, documentos y metadatos; pruebas de integración con el mismo motor que producción.
+Almacenamiento de objetos (nube)
+URLs prefirmadas para subir archivos, descargar adjuntos y obtener plantillas PDF; convenciones de rutas y validación de tipos de archivo.
+Contenedores (Docker)
+Base de datos local y bases para pruebas automatizadas.
+NUnit y pruebas de integración
+Testcontainers, fábricas de aplicación de prueba y escenarios HTTP; aislamiento de datos por solicitud en tests.
+Python (scripts)
+Ingesta de Excel, comparación de matrices, generación de reportes HTML y exportaciones para validación con negocio.
+PowerShell
+Automatización de rebuild de base local, semillas, snapshots y tokens de desarrollo.
+Portal web (stack moderno tipo React/Next)
+Integración local del frontend con el API (variables de entorno, rutas de documentos y firmas).
+Control de versiones y flujo de entrega
+Ramas por historia, commits convencionales, pull requests con ciclos de corrección tras revisión.
+En conjunto: feature → prueba → revisión → ajuste, con énfasis en que lo mergeable incluya pruebas de integración, no solo unitarias.
+
+Lo que aprendí
+Técnicos
+
+Cómo modelar un flujo largo (borrador, en progreso, envío) con reglas de mutación según estado.
+Evaluación de condiciones sobre respuestas de formulario y motor de licencias o permisos de operación.
+Concurrencia al confirmar o eliminar archivos (bloqueos, recuperación, efectos en checklist y perfilamiento).
+Integración con servicios internos (tipos de cambio) mapeando contratos reales del proveedor, no suposiciones del cliente.
+Pruebas de integración como criterio de calidad en microservicios con mucha lógica de persistencia.
+De negocio y análisis
+
+Que la lista de documentos cambia cuando el usuario avanza en el formulario; el frontend debe recargar y el backend evaluar reglas en cada consulta.
+Errores en datos maestros (columnas mal interpretadas en Excel por país) se propagan a reglas incorrectas; aprendí a validar con scripts y vistas de referencia antes de codificar.
+Profesionales
+
+Leer hallazgos de revisión como lista de cierre, no como crítica personal.
+Documentar para el consumidor del API (códigos de error, estados) tanto como implementar.
+Montar un entorno local reproducible ahorra tiempo al equipo y reduce dependencia de ambientes compartidos.
+Competencias transversales para una pasantía
+Autonomía progresiva en historias completas, comunicación con criterios de aceptación implícitos en pruebas y documentación, rigor en datos de negocio, y colaboración en ciclos de revisión de código.
